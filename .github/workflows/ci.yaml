@@ -26,3 +26,4 @@ jobs:
     with:
       container-name: "login-ui"
       use-charmcraftcache: false
+      juju-channels: '["3.6/stable", "4.0/stable"]'
