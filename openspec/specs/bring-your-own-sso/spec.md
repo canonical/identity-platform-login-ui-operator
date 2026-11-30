@@ -35,6 +35,7 @@ Compatibility:
   - The gateway has the route `/api/v0/sso/complete`.
   - The build of the charm needs `git`, because one dependency comes from a git repository.
 - The feature needs a Kratos charm that writes `privileged_session_max_age` in `kratos-info`. Check 7 fails with a Kratos charm that does not write the field.
+- A revision of the charm from before this capability does not write `byosso_enabled`. After a refresh to such a revision, the last value stays in `ui-endpoint-info`. Set `byosso_enabled` to `false` before such a refresh.
 
 ## Requirements
 ### Requirement: The option byosso_enabled
@@ -178,14 +179,13 @@ With the feature on, the charm SHALL take the age of a privileged session from t
 ### Requirement: The field byosso_enabled of ui-endpoint-info
 The leader SHALL write the field `byosso_enabled` in its application data of every `ui-endpoint-info` relation. The value is the text `true` when the option `byosso_enabled` is on, and the text `false` when the option is off. The field is an optional text of `LoginUIProviderData` in the `login_ui_endpoints` library.
 
-The leader SHALL write the field at these 2 times:
+The leader SHALL write the field after each plan of the workload that succeeds. The leader SHALL NOT write the field at a different time.
 
-- After each plan of the workload that succeeds.
-- With the endpoint URLs, when a `ui-endpoint-info` relation is created and when the `public-route` relation changes or breaks.
+When a `ui-endpoint-info` relation is created, the charm SHALL write the endpoint URLs and then start its usual sequence. Thus a new relation gets the field in the same hook when the plan succeeds.
 
 While a check of the feature fails, the charm SHALL NOT write the field. A value that a relation has stays as it is, and a new relation gets no value. The charm continues to write the endpoint URLs.
 
-The charm takes the value from its option, and it does not read the workload. Thus the text `true` says that the charm plans the workload with the feature. It does not say that the service runs. The write with the endpoint URLs does not depend on a plan. It can come before the first plan of the workload, and after a plan that failed.
+The charm takes the value from its option, and it does not read the workload. Thus the text `true` says that Pebble accepted a plan with the feature. It does not say that the service continues to run.
 
 A unit that is not the leader writes nothing to the relation. The charm relies on the Kratos charm to read the field and to configure Kratos for the feature.
 
@@ -209,7 +209,7 @@ A unit that is not the leader writes nothing to the relation. The charm relies o
 - **AND** the new relation has no `byosso_enabled` until the checks pass and the leader writes the field
 
 #### Scenario: A new ui-endpoint-info relation while the checks pass
-- **WHEN** an application relates to `ui-endpoint-info` while `byosso_enabled` is on and all the checks pass
+- **WHEN** an application relates to `ui-endpoint-info` while `byosso_enabled` is on, all the checks pass and the plan succeeds
 - **THEN** the leader writes the endpoint URLs and `byosso_enabled` as `true` in the new relation
 
 #### Scenario: The operator turns the option off
@@ -218,7 +218,7 @@ A unit that is not the leader writes nothing to the relation. The charm relies o
 - **AND** the leader then writes `byosso_enabled` as `false`
 
 #### Scenario: The plan fails
-- **WHEN** Pebble fails to start the service in a hook that does not write the endpoint URLs
+- **WHEN** Pebble fails to start the service
 - **THEN** the unit status is blocked with `Failed to replan, please consult the logs`
 - **AND** the charm does not write `byosso_enabled` in that hook
 

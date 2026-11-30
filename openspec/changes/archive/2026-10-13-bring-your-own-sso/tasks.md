@@ -21,7 +21,7 @@
 
 - [x] 4.1 Add the optional field `byosso_enabled` to the `login_ui_endpoints` library, LIBPATCH 6
 - [x] 4.2 Write `byosso_enabled` after each plan that succeeds
-- [x] 4.3 Write `byosso_enabled` with the endpoint URLs, but not while a check fails
+- [x] 4.3 Plan the workload when a `ui-endpoint-info` relation is created, so that the new relation gets `byosso_enabled`
 
 ## 5. Route
 

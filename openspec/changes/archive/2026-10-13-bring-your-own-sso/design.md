@@ -41,7 +41,7 @@ In this document, to plan the workload is to give Pebble the layer of the servic
 
 ### 3. The charm tells Kratos in ui-endpoint-info, and takes the value from its option
 
-**Decision:** The leader writes `byosso_enabled` in `ui-endpoint-info`. The value is the text `true` or the text `false`, as the option says. The leader writes the field after each plan that succeeds, and together with the endpoint URLs. It does not write the field while a check of the feature fails.
+**Decision:** The leader writes `byosso_enabled` in `ui-endpoint-info`. The value is the text `true` or the text `false`, as the option says. The leader writes the field after each plan that succeeds, and at no other time. It does not write the field while a check of the feature fails.
 
 **Reason:** There are 2 reasons:
 
@@ -69,7 +69,7 @@ The status for an absent field is blocked and not waiting. The field does not ar
 ## Risks / Trade-offs
 
 - **A new container while a check fails.** The charm adds no layer to a workload container that starts while a check fails. The charm does not start the service there until all the checks pass. The unit status shows the check that fails.
-- **The value in ui-endpoint-info can be ahead of the workload.** The leader writes the field with the endpoint URLs when a `ui-endpoint-info` relation is created. That write can come before the first plan, and after a plan that failed. The charm does not read the workload, so the text `true` does not prove that the service runs.
+- **The text `true` does not prove that the service runs.** The leader writes the field after a plan that succeeds. The charm does not read the workload after that.
 - **The 2 charms act in different hooks.** After the operator changes the option, this charm plans the workload first. The Kratos charm changes Kratos later, in a hook of its own. Between the 2 hooks, Kratos and the login UI can disagree about the feature.
 - **An older revision of the charm.** A revision from before this change does not write `byosso_enabled`. After a refresh to such a revision, the last value stays in the relation data. Turn the option off before such a refresh.
 - **The build needs the repository of the SSO Service charm.** The build of the charm gets the library with `git`. The commit in `pyproject.toml` and in `uv.lock` must exist in that repository.
