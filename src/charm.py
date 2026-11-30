@@ -171,9 +171,7 @@ class IdentityPlatformLoginUiOperatorCharm(CharmBase):
             self.on[SSO_SERVICE_INFO_INTEGRATION_NAME].relation_broken,
             self._holistic_handler,
         )
-        self.framework.observe(
-            self.endpoints_provider.on.ready, self._update_login_ui_endpoint_relation_data
-        )
+        self.framework.observe(self.endpoints_provider.on.ready, self._on_ui_endpoint_ready)
         self.framework.observe(
             self.on[HYDRA_INTEGRATION_NAME].relation_changed, self._holistic_handler
         )
@@ -302,6 +300,11 @@ class IdentityPlatformLoginUiOperatorCharm(CharmBase):
 
         return None
 
+    def _on_ui_endpoint_ready(self, event: RelationEvent) -> None:
+        self._update_login_ui_endpoint_relation_data(event)
+        # The plan is what byosso_enabled is written after.
+        self._holistic_handler(event)
+
     def _on_public_route_ready(self, event: RelationEvent) -> None:
         self.unit.status = MaintenanceStatus("Configuring resources")
         self._holistic_handler(event)
@@ -393,9 +396,6 @@ class IdentityPlatformLoginUiOperatorCharm(CharmBase):
                 verification_url=f"{endpoint}/ui/verification",
             )
         )
-        # While the charm is blocked on the feature, what Kratos was told stays as it is.
-        if not self._byosso_status():
-            self._update_byosso_relation_data()
 
     def _update_byosso_relation_data(self) -> None:
         self.endpoints_provider.send_endpoints_relation_data(

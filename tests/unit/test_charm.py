@@ -683,3 +683,20 @@ class TestBYOSSO:
 
         assert self._published(state_out, ui_endpoint) == published
         assert "login_url" in state_out.get_relation(ui_endpoint.id).local_app_data
+
+    def test_byosso_not_published_after_a_failed_plan(
+        self,
+        context: ops.testing.Context,
+        byosso_relations: dict[str, ops.testing.Relation],
+    ) -> None:
+        """Kratos is not told of a feature the workload was not planned with."""
+        ui_endpoint = byosso_relations["ui-endpoint-info"]
+        state_in = create_state(
+            relations=list(byosso_relations.values()), config={"byosso_enabled": True}
+        )
+
+        with patch("services.PebbleService.plan", side_effect=PebbleServiceError("Plan failed")):
+            state_out = context.run(context.on.relation_created(ui_endpoint), state_in)
+
+        assert self._published(state_out, ui_endpoint) is None
+        assert "login_url" in state_out.get_relation(ui_endpoint.id).local_app_data
