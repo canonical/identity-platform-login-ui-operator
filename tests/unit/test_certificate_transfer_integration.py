@@ -87,3 +87,20 @@ def test_ca_bundle_gets_a_renewed_pem_text(
     context.run(context.on.relation_changed(renewed, remote_unit=0), state)
 
     written.assert_called_with(OTHER_PEM)
+
+
+def test_certificate_change_waits_for_the_container(
+    context: ops.testing.Context,
+    peer_relation: ops.testing.PeerRelation,
+    patch_certificate_transfer_integration_file_open: MagicMock,
+) -> None:
+    relation = ops.testing.Relation(
+        endpoint="receive-ca-cert",
+        interface="certificate_transfer",
+        remote_app_data={"certificates": json.dumps([PEM]), "version": "1"},
+    )
+    state_in = create_state(can_connect=False, relations=[peer_relation, relation])
+
+    state_out = context.run(context.on.relation_changed(relation), state_in)
+
+    assert state_out.unit_status == ops.WaitingStatus("Waiting to connect to Login_UI container")

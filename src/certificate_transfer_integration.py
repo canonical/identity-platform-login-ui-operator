@@ -68,7 +68,6 @@ class CertTransfer(Object):
         self.container.remove_path(LOCAL_CA_CERTS_PATH / self.bundle_name)
 
     def _on_certificate_event(self, event: RelationEvent) -> None:
-        self.push_ca_certs()
         return self.callback_fn(event)
 
 
