@@ -700,7 +700,7 @@ requires-dist = [
     { name = "lightkube-models", specifier = "<1.38" },
     { name = "ops", specifier = ">=2.0.0" },
     { name = "pydantic", specifier = "~=2.14.0" },
-    { name = "sso-service-info", git = "https://github.com/canonical/sso-service-operator?subdirectory=interfaces%2Fsso_service_info&rev=02c6895c67735fa195b16557debb966fd2ea19c8" },
+    { name = "sso-service-info", git = "https://github.com/canonical/sso-service-operator?subdirectory=interfaces%2Fsso_service_info&rev=921eaaf2b10d009d2058ae4fe507167e274be0c2" },
     { name = "tenacity", specifier = "~=9.2.1" },
     { name = "yarl" },
 ]
@@ -1912,7 +1912,7 @@ wheels = [
 [[package]]
 name = "sso-service-info"
 version = "0.1.0"
-source = { git = "https://github.com/canonical/sso-service-operator?subdirectory=interfaces%2Fsso_service_info&rev=02c6895c67735fa195b16557debb966fd2ea19c8#02c6895c67735fa195b16557debb966fd2ea19c8" }
+source = { git = "https://github.com/canonical/sso-service-operator?subdirectory=interfaces%2Fsso_service_info&rev=921eaaf2b10d009d2058ae4fe507167e274be0c2#921eaaf2b10d009d2058ae4fe507167e274be0c2" }
 dependencies = [
     { name = "ops" },
     { name = "pydantic" },

@@ -60,7 +60,7 @@ dev = [
 package = false
 
 [tool.uv.sources]
-sso-service-info = { git = "https://github.com/canonical/sso-service-operator", subdirectory = "interfaces/sso_service_info", rev = "02c6895c67735fa195b16557debb966fd2ea19c8" }
+sso-service-info = { git = "https://github.com/canonical/sso-service-operator", subdirectory = "interfaces/sso_service_info", rev = "921eaaf2b10d009d2058ae4fe507167e274be0c2" }
 
 # Testing tools configuration
 [tool.coverage.run]
