@@ -3,16 +3,13 @@
 
 """Helper class for trusting ca chains."""
 
+import json
 import subprocess
 from pathlib import Path
-from typing import Callable, Union
+from typing import Callable
 
-from charms.certificate_transfer_interface.v0.certificate_transfer import (
-    CertificateAvailableEvent,
-    CertificateRemovedEvent,
-    CertificateTransferRequires,
-)
-from ops import CharmBase, Object
+from charmlibs.interfaces.certificate_transfer import CertificateTransferRequires
+from ops import CharmBase, Object, RelationEvent
 
 from constants import CERTIFICATE_TRANSFER_NAME
 
@@ -36,21 +33,23 @@ class CertTransfer(Object):
         self.callback_fn = callback_fn
         self.bundle_name = bundle_name
 
-        self.framework.observe(
-            self.cert_transfer.on.certificate_available, self._on_certificate_event
-        )
-        self.framework.observe(
-            self.cert_transfer.on.certificate_removed, self._on_certificate_event
-        )
+        # The library's events miss a change of plain PEM text.
+        relation_events = charm.on[cert_transfer_relation_name]
+        self.framework.observe(relation_events.relation_changed, self._on_certificate_event)
+        self.framework.observe(relation_events.relation_broken, self._on_certificate_event)
 
     @property
     def ca_bundle(self) -> str:
-        bundle = set()
-        for relation in self.charm.model.relations.get(self.cert_transfer.relationship_name, []):
-            for unit in set(relation.units).difference([self.charm.app, self.charm.unit]):
-                if ca := relation.data[unit].get("ca"):
-                    bundle.add(ca)
-        return "\n".join(sorted(bundle))
+        bundle = self.cert_transfer.get_all_certificates()
+
+        # The older form, unit data: the library reads JSON only, and one unit. A provider
+        # that writes version 1 may leave it behind.
+        for relation in self.charm.model.relations[self.cert_transfer.relationship_name]:
+            if not relation.active or relation.data[relation.app].get("version") == "1":
+                continue
+            bundle.update(_pem(relation.data[unit].get("ca", "")) for unit in relation.units)
+
+        return "\n".join(sorted(bundle - {""}))
 
     def push_ca_certs(self) -> None:
         """Push the cert bundle to the container."""
@@ -68,8 +67,14 @@ class CertTransfer(Object):
         """Remove the cert bundle from the container."""
         self.container.remove_path(LOCAL_CA_CERTS_PATH / self.bundle_name)
 
-    def _on_certificate_event(
-        self, event: Union[CertificateAvailableEvent, CertificateRemovedEvent]
-    ) -> None:
-        self.push_ca_certs()
+    def _on_certificate_event(self, event: RelationEvent) -> None:
         return self.callback_fn(event)
+
+
+def _pem(value: str) -> str:
+    """Read a certificate of the unit data: JSON from newer providers, PEM text from older ones."""
+    try:
+        certificate = json.loads(value)
+    except ValueError:
+        return value
+    return certificate if isinstance(certificate, str) else ""

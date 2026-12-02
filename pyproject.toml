@@ -13,11 +13,11 @@ dependencies = [
     "ops>=2.0.0",
     "lightkube==1.0.1",
     "lightkube-models<1.38",
-    "jsonschema",
     "pydantic~=2.14.0",
     "tenacity~=9.2.1",
     "yarl",
     "dacite",
+    "charmlibs-interfaces-certificate-transfer~=1.1.1",
     "charmlibs-interfaces-istio-ingress-route==1.0.2",
 ]
 
