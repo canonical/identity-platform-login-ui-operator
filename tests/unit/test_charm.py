@@ -357,7 +357,7 @@ class TestPublicRouteRelationEvents:
         api_and_ui = next(r for r in config.http_routes if r.name == "api-and-ui")
         matched_paths = {m.path.value for m in api_and_ui.matches if m.path}
         assert matched_paths == {
-            "/api/device",
+            "/api/hydra/admin/oauth2/auth/requests/device/accept",
             "/api/consent",
             "/api/v0/app-config",
             "/api/v0/tenants/resolve",

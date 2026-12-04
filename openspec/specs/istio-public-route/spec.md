@@ -37,12 +37,12 @@ The charm SHALL expose a route matching path prefix `/self-service` with a `URLR
 
 ---
 
-### Requirement: Route – /api/device exact path
-The charm SHALL expose an exact-match route for path `/api/device` with no filters.
+### Requirement: Route – device code exact path
+The charm SHALL expose an exact-match route for path `/api/hydra/admin/oauth2/auth/requests/device/accept` with no filters. The login UI accepts a device code on this path from v0.29.0.
 
-#### Scenario: /api/device route present in config
+#### Scenario: Device code route present in config
 - **WHEN** `IstioIngressRouteConfig` is built
-- **THEN** it SHALL contain an `HTTPRoute` with `HTTPPathMatchType.Exact` value `/api/device`
+- **THEN** it SHALL contain an `HTTPRoute` with `HTTPPathMatchType.Exact` value `/api/hydra/admin/oauth2/auth/requests/device/accept`
 
 ---
 

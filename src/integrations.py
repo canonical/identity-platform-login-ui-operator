@@ -168,7 +168,10 @@ class PublicRouteData:
                 listener=listener,
                 matches=[
                     HTTPRouteMatch(
-                        path=HTTPPathMatch(type=HTTPPathMatchType.Exact, value="/api/device")
+                        path=HTTPPathMatch(
+                            type=HTTPPathMatchType.Exact,
+                            value="/api/hydra/admin/oauth2/auth/requests/device/accept",
+                        )
                     ),
                     HTTPRouteMatch(
                         path=HTTPPathMatch(type=HTTPPathMatchType.Exact, value="/api/consent")
