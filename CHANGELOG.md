@@ -1,5 +1,80 @@
 # Changelog
 
+## [3.0.0](https://github.com/canonical/identity-platform-login-ui-operator/compare/v2.4.1...v3.0.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* replace traefik with istio-ingress-route ([#465](https://github.com/canonical/identity-platform-login-ui-operator/issues/465))
+* replace traefik with istio ingress route
+* add public-route and drop public and admin ingresses
+
+### Features
+
+* add Bring Your Own SSO behind byosso_enabled ([a101d70](https://github.com/canonical/identity-platform-login-ui-operator/commit/a101d7015e46590451620c33846f61d63adeb373))
+* add Bring Your Own SSO behind byosso_enabled ([#543](https://github.com/canonical/identity-platform-login-ui-operator/issues/543)) ([1fd506a](https://github.com/canonical/identity-platform-login-ui-operator/commit/1fd506a56dfa539df45a87e46a428d55f967b3a3))
+* add feature flags handling ([f44457e](https://github.com/canonical/identity-platform-login-ui-operator/commit/f44457e862cf8054d4567fc5e707be117c238158))
+* add public-route and drop public and admin ingresses ([52bd694](https://github.com/canonical/identity-platform-login-ui-operator/commit/52bd6947f71e21464370e15ba333c51058b8e837))
+* add registration and verification endpoints ([f16448e](https://github.com/canonical/identity-platform-login-ui-operator/commit/f16448ee140babffc4f60e180b2b202c68d0ebae))
+* add registration and verification endpoints ([#415](https://github.com/canonical/identity-platform-login-ui-operator/issues/415)) ([f2b063a](https://github.com/canonical/identity-platform-login-ui-operator/commit/f2b063af7602a37c6c8371eadc66e0a41f15e691))
+* add verification_enable flag ([ecdefb0](https://github.com/canonical/identity-platform-login-ui-operator/commit/ecdefb0c15156186c3c1fedf5cd73042e14c7a7e))
+* multi-base support ([#490](https://github.com/canonical/identity-platform-login-ui-operator/issues/490)) ([b8497db](https://github.com/canonical/identity-platform-login-ui-operator/commit/b8497db755249a05353451e3f778cc0d365c9319))
+* replace traefik with istio ingress route ([dc3eb0e](https://github.com/canonical/identity-platform-login-ui-operator/commit/dc3eb0e5b66e56a7f71d8287105be59a92a475eb))
+* replace traefik with istio-ingress-route ([#465](https://github.com/canonical/identity-platform-login-ui-operator/issues/465)) ([ec27bc3](https://github.com/canonical/identity-platform-login-ui-operator/commit/ec27bc3b9244bcb35b80718d6849e97b259ebd70))
+* support 26.04 base ([85ec636](https://github.com/canonical/identity-platform-login-ui-operator/commit/85ec6363c9e6d31149b912f0a9b26b2845fb09b6))
+* support arm64 ([d0be8b6](https://github.com/canonical/identity-platform-login-ui-operator/commit/d0be8b675704e6fe039aab27374bd8d1e8f86dd6))
+* support arm64 ([#473](https://github.com/canonical/identity-platform-login-ui-operator/issues/473)) ([9264be6](https://github.com/canonical/identity-platform-login-ui-operator/commit/9264be67b79bef209da2268ba6a9368f49af399d))
+
+
+### Bug Fixes
+
+* Adjust terraform module to remove resource passing ([#401](https://github.com/canonical/identity-platform-login-ui-operator/issues/401)) ([7e94569](https://github.com/canonical/identity-platform-login-ui-operator/commit/7e945693e8329fed156e5e0dc61f2341fcbc2340))
+* check for leadership ([0ffc40d](https://github.com/canonical/identity-platform-login-ui-operator/commit/0ffc40df9c2f22f6bf7e0fd7fa627517757f61c8))
+* **deps:** update dependency lightkube to v1 ([f67c0be](https://github.com/canonical/identity-platform-login-ui-operator/commit/f67c0bebce62fd921fdc596c9904ba9db09b24a1))
+* **deps:** update dependency lightkube to v1 ([#492](https://github.com/canonical/identity-platform-login-ui-operator/issues/492)) ([334c94f](https://github.com/canonical/identity-platform-login-ui-operator/commit/334c94f582969ae9336ac2ec3b758dbbbe3f9a74))
+* **deps:** update dependency lightkube-models to &lt;1.37 ([8866583](https://github.com/canonical/identity-platform-login-ui-operator/commit/88665834ebe6ed3b59ebff5659d6f42c20cda478))
+* **deps:** update dependency lightkube-models to &lt;1.37 ([#488](https://github.com/canonical/identity-platform-login-ui-operator/issues/488)) ([fa88763](https://github.com/canonical/identity-platform-login-ui-operator/commit/fa88763b35d67896090c54a9bdebbf925ea3adc2))
+* **deps:** update dependency lightkube-models to &lt;1.38 ([95c8719](https://github.com/canonical/identity-platform-login-ui-operator/commit/95c87191cb92a6852b2f09dd7388d43faeef5aee))
+* **deps:** update dependency lightkube-models to &lt;1.38 ([#505](https://github.com/canonical/identity-platform-login-ui-operator/issues/505)) ([4ac1647](https://github.com/canonical/identity-platform-login-ui-operator/commit/4ac16476cb97122b8df0937d3cb7bbf4c8947a42))
+* **deps:** update dependency pydantic to ~=2.14.0 ([b8ef48c](https://github.com/canonical/identity-platform-login-ui-operator/commit/b8ef48cbd521cb5e60bc3d66c630d0956bfa95cf))
+* **deps:** update dependency pydantic to ~=2.14.0 ([#536](https://github.com/canonical/identity-platform-login-ui-operator/issues/536)) ([a1232fe](https://github.com/canonical/identity-platform-login-ui-operator/commit/a1232fe287c1d02f5c3b0209802b8015e75bfd72))
+* **deps:** update dependency tenacity to ~=9.2.1 ([9453bd4](https://github.com/canonical/identity-platform-login-ui-operator/commit/9453bd45e421599699723c24068fcdd3cd80c720))
+* **deps:** update dependency tenacity to ~=9.2.1 ([#532](https://github.com/canonical/identity-platform-login-ui-operator/issues/532)) ([006a083](https://github.com/canonical/identity-platform-login-ui-operator/commit/006a083c0aba518b5952756bb7b414e6e62938fe))
+* enable multitenancy ([34a04c6](https://github.com/canonical/identity-platform-login-ui-operator/commit/34a04c6ef5e54376f6796fdaf18e11cdc78233c5))
+* enable the charm resources in terraform module ([4c70a5c](https://github.com/canonical/identity-platform-login-ui-operator/commit/4c70a5cbb456fdb733a44817b6f02bacb8ea2221))
+* enable the charm resources in terraform module ([fdff633](https://github.com/canonical/identity-platform-login-ui-operator/commit/fdff633a207b1e754c331bfeaf5c196b43f34e46))
+* make support email configurable ([6f4260c](https://github.com/canonical/identity-platform-login-ui-operator/commit/6f4260ce9abb918731143c11356466fdf79432de))
+* push the CA certificates only from the holistic handler ([e1570b0](https://github.com/canonical/identity-platform-login-ui-operator/commit/e1570b043938b14f5702e4aa03eaa4989498804b))
+* read the CA certificates of receive-ca-cert through the interface library ([50bd554](https://github.com/canonical/identity-platform-login-ui-operator/commit/50bd5545120e7bc91432093dd218b607c6a9f6dc))
+* read the CA certificates of receive-ca-cert through the interface library ([#540](https://github.com/canonical/identity-platform-login-ui-operator/issues/540)) ([71fd0f5](https://github.com/canonical/identity-platform-login-ui-operator/commit/71fd0f50bf4cac849145d4a041fd76b12e0e4dc0))
+* read the CA certificates that providers send as unit data ([c2067fb](https://github.com/canonical/identity-platform-login-ui-operator/commit/c2067fb1271a277597871dc1e225b42cf9c042fc))
+* reinstate open_port method ([c37a140](https://github.com/canonical/identity-platform-login-ui-operator/commit/c37a140f845538f31d73ca139788f2a8040a1e50))
+* remove defered events ([0e6f62d](https://github.com/canonical/identity-platform-login-ui-operator/commit/0e6f62db8871031f82c4da206aaf7922a21daa86))
+* remove the terraform state file ([20d72ce](https://github.com/canonical/identity-platform-login-ui-operator/commit/20d72ce7612c2bf6fa32b851315f8d33d00b465f))
+* remove the terraform state file ([025e27d](https://github.com/canonical/identity-platform-login-ui-operator/commit/025e27d0ffb1102fa203978f9cd68e2cf8fcddf1))
+* route the device code path of the login UI v0.29.0 and later ([e4c1f0b](https://github.com/canonical/identity-platform-login-ui-operator/commit/e4c1f0b38d9076e5095c328addaf51ad0465100f))
+* switch default settings url to `manage_details` ([#443](https://github.com/canonical/identity-platform-login-ui-operator/issues/443)) ([e3352f1](https://github.com/canonical/identity-platform-login-ui-operator/commit/e3352f1811914c71a9a92077e5bbae14704975f7))
+* switch default settings url to manage_details ([8b7b816](https://github.com/canonical/identity-platform-login-ui-operator/commit/8b7b8160cec2f53449bba97ccf01555ff5dd613c))
+* switch to use -route relation in the tf module ([7f9718a](https://github.com/canonical/identity-platform-login-ui-operator/commit/7f9718a8a0e7faba7b43928703f16bf9877316ac))
+* **tests:** pin traefik to latest/stable ([b2e99da](https://github.com/canonical/identity-platform-login-ui-operator/commit/b2e99da87527735d94c3fe6eb7e0e5f68e8046b2))
+* **tests:** pin traefik to latest/stable ([#447](https://github.com/canonical/identity-platform-login-ui-operator/issues/447)) ([5d32aa6](https://github.com/canonical/identity-platform-login-ui-operator/commit/5d32aa69c2651ff5db1e136d2e7c933a7da9954c))
+* update OCI-image resource ([b574a0a](https://github.com/canonical/identity-platform-login-ui-operator/commit/b574a0a801d8c95ceb01ffe15204ed82f1fc8418))
+* update OCI-image resource ([145c5dc](https://github.com/canonical/identity-platform-login-ui-operator/commit/145c5dc5ef1a18a9ad74e3888a491d58355589ee))
+* update OCI-image resource ([#355](https://github.com/canonical/identity-platform-login-ui-operator/issues/355)) ([e92ff4b](https://github.com/canonical/identity-platform-login-ui-operator/commit/e92ff4b591b40d2742cc621ee6f1c130b3512cf3))
+* update OCI-image resource ([#376](https://github.com/canonical/identity-platform-login-ui-operator/issues/376)) ([71d72dd](https://github.com/canonical/identity-platform-login-ui-operator/commit/71d72dd8887d9379839679b224d4820f3d4e8efd))
+* update OCI-image resource ([#390](https://github.com/canonical/identity-platform-login-ui-operator/issues/390)) ([a875760](https://github.com/canonical/identity-platform-login-ui-operator/commit/a875760c62ecf6daeeced981511022d0fa5c38f4))
+* update OCI-image resource ([#404](https://github.com/canonical/identity-platform-login-ui-operator/issues/404)) ([9bbd8b3](https://github.com/canonical/identity-platform-login-ui-operator/commit/9bbd8b31680b9b625f711e0947407c93037ca1de))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.21.3 ([23e5669](https://github.com/canonical/identity-platform-login-ui-operator/commit/23e566930effea9ebf00223eec0d0dd919eac74d))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.23.1 ([cefe3de](https://github.com/canonical/identity-platform-login-ui-operator/commit/cefe3deaaf4885018b70c49aec1e518f84448bc2))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.24.0 ([4319828](https://github.com/canonical/identity-platform-login-ui-operator/commit/43198280a6d81d45d73e9353b4a82c2dfc430d56))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.24.1 ([2417554](https://github.com/canonical/identity-platform-login-ui-operator/commit/2417554a37cfcd83dc43a4c192d122ee74eb9a0f))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.24.2 ([48e92fd](https://github.com/canonical/identity-platform-login-ui-operator/commit/48e92fd15a7cf92f5ccf5fe9b6d3c39215c06cae))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.26.0 ([c628b5b](https://github.com/canonical/identity-platform-login-ui-operator/commit/c628b5bd1109968e9b3fcc8dcc63d166b967371b))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.30.1 ([47d9d01](https://github.com/canonical/identity-platform-login-ui-operator/commit/47d9d014b1f298ebb3f8a336fb39f349dd424902))
+* upgrade tf module to use 1.0.0 syntax ([5a834d5](https://github.com/canonical/identity-platform-login-ui-operator/commit/5a834d52fce2c8b6b62ba0b159fa6f8e751f6f60))
+* use the v0.28.0 tenant-service contract for multi-tenancy ([afd0e33](https://github.com/canonical/identity-platform-login-ui-operator/commit/afd0e335f35b65aa1dfcbe79773c439ae695de79))
+* write byosso_enabled only after a successful plan ([266e482](https://github.com/canonical/identity-platform-login-ui-operator/commit/266e482ebdff3cb903aa816452fa0c67e31892f5))
+
 ## [2.4.1](https://github.com/canonical/identity-platform-login-ui-operator/compare/v2.4.0...v2.4.1) (2026-11-17)
 
 
