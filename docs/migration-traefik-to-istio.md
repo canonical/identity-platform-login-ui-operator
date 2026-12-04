@@ -90,7 +90,7 @@ All previously exposed paths are available through the Istio ingress:
 | Path | Type | Notes |
 |---|---|---|
 | `/self-service/*` | PathPrefix | Rewritten to `/api/kratos/self-service/*` before forwarding |
-| `/api/device` | Exact | — |
+| `/api/hydra/admin/oauth2/auth/requests/device/accept` | Exact | — |
 | `/api/consent` | Exact | — |
 | `/api/v0/app-config` | Exact | — |
 | `/api/v0/tenants/resolve` | Exact | — |

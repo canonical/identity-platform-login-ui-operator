@@ -19,6 +19,7 @@ dependencies = [
     "dacite",
     "charmlibs-interfaces-certificate-transfer~=1.1.1",
     "charmlibs-interfaces-istio-ingress-route==1.0.2",
+    "sso-service-info",
 ]
 
 [dependency-groups]
@@ -57,6 +58,9 @@ dev = [
 
 [tool.uv]
 package = false
+
+[tool.uv.sources]
+sso-service-info = { git = "https://github.com/canonical/sso-service-operator", subdirectory = "interfaces/sso_service_info", rev = "921eaaf2b10d009d2058ae4fe507167e274be0c2" }
 
 # Testing tools configuration
 [tool.coverage.run]
