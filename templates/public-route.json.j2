@@ -35,12 +35,12 @@
       },
       "juju-{{ identifier }}-public-api-router-api-device": {
         "entryPoints": ["web"],
-        "rule": "Path(`/api/device`)",
+        "rule": "Path(`/api/hydra/admin/oauth2/auth/requests/device/accept`)",
         "service": "juju-{{ identifier }}-public-api-service"
       },
       "juju-{{ identifier }}-public-api-router-api-device-tls": {
         "entryPoints": ["websecure"],
-        "rule": "Path(`/api/device`)",
+        "rule": "Path(`/api/hydra/admin/oauth2/auth/requests/device/accept`)",
         "service": "juju-{{ identifier }}-public-api-service",
         "tls": {
           "domains": [
