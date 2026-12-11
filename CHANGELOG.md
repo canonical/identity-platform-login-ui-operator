@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.5.1](https://github.com/canonical/identity-platform-login-ui-operator/compare/v2.5.0...v2.5.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* route /api/hydra in public route template ([87c6963](https://github.com/canonical/identity-platform-login-ui-operator/commit/87c69637b5295cc211964c27e8ea96fd3d276e03))
+* route only the device code path of the login UI ([a600882](https://github.com/canonical/identity-platform-login-ui-operator/commit/a600882c38260a510ee8edef82ca249a252df167))
+* route the login UI's device code path and update the image to v0.30.1 ([#500](https://github.com/canonical/identity-platform-login-ui-operator/issues/500)) ([118b85f](https://github.com/canonical/identity-platform-login-ui-operator/commit/118b85fc652bec9cbc1e026879885a782403e7a8))
+* update oci-image to ghcr.io/canonical/identity-platform-login-ui:v0.30.1 ([a1e17bc](https://github.com/canonical/identity-platform-login-ui-operator/commit/a1e17bc6f9af3a82f574e79ad98d5ebbddc61186))
+
 ## [2.5.0](https://github.com/canonical/identity-platform-login-ui-operator/compare/v2.4.2...v2.5.0) (2026-11-25)
 
 
