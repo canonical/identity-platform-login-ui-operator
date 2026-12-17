@@ -162,7 +162,7 @@ When `tls_enabled` is `True`, the charm SHALL declare the Gateway listener on po
 ---
 
 ### Requirement: Integration tests use istio-k8s and istio-ingress-k8s
-The integration test suite SHALL deploy `istio-k8s` and `istio-ingress-k8s` (channel `2/stable`, `trust=True`) as ingress dependencies, replacing the former Traefik deployment. The `public-route` relation SHALL be integrated with `istio-ingress-k8s:istio-ingress-route`.
+The integration test suite SHALL deploy `istio-k8s` and `istio-ingress-k8s` (channel `1.31/stable`, base `ubuntu@26.04`, `trust=True`) as ingress dependencies, replacing the former Traefik deployment. The `public-route` relation SHALL be integrated with `istio-ingress-k8s:istio-ingress-route`.
 
 #### Scenario: Integration test deployment
 - **WHEN** `test_build_and_deploy` runs

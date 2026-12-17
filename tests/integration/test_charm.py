@@ -12,6 +12,7 @@ import requests
 from integration.conftest import integrate_dependencies
 from integration.constants import (
     APP_NAME,
+    ISTIO_BASE,
     ISTIO_CHANNEL,
     ISTIO_CHARM,
     ISTIO_INGRESS_CHARM,
@@ -42,6 +43,7 @@ def test_build_and_deploy(juju: jubilant.Juju, local_charm: Path) -> None:
     juju.deploy(
         ISTIO_CHARM,
         channel=ISTIO_CHANNEL,
+        base=ISTIO_BASE,
         trust=True,
     )
     # The gateway needs the CRDs that the control plane installs.
@@ -49,6 +51,7 @@ def test_build_and_deploy(juju: jubilant.Juju, local_charm: Path) -> None:
     juju.deploy(
         ISTIO_INGRESS_CHARM,
         channel=ISTIO_CHANNEL,
+        base=ISTIO_BASE,
         trust=True,
     )
 
