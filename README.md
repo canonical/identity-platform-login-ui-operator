@@ -55,8 +55,8 @@ The Identity Platform Login UI Operator exposes its endpoints via
 Deploy the required Istio components and integrate:
 
 ```shell
-juju deploy istio-k8s --channel 2/stable --trust
-juju deploy istio-ingress-k8s --channel 2/stable --trust
+juju deploy istio-k8s --channel 1.31/stable --base ubuntu@26.04 --trust
+juju deploy istio-ingress-k8s --channel 1.31/stable --base ubuntu@26.04 --trust
 juju integrate istio-ingress-k8s istio-k8s
 juju integrate identity-platform-login-ui-operator:public-route istio-ingress-k8s:istio-ingress-route
 ```
